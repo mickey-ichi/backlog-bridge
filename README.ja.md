@@ -15,6 +15,8 @@
 
 [npm](https://www.npmjs.com/package/backlog-bridge) ·
 [変更履歴](CHANGELOG.md) ·
+[Claude Code](docs/claude-code.md) ·
+[Codex](docs/codex.md) ·
 [セキュリティ](SECURITY.md)
 
 [English](README.md) · [Tiếng Việt](README.vi.md) · **日本語**
@@ -24,7 +26,8 @@
 - **`backlog-bridge`** — 接続済みのどのスペースでも、課題・コメント・検索・アクティビティを 1 つの CLI で読み書きできます。
   Backlog の URL を貼るだけで、対応するスペースと API キーを自動で選びます。
 - **`backlog-bridge sync`** — 2 つの Backlog プロジェクト間の一方向同期（例：お客様の Backlog ↔ 社内の Backlog）。
-- **エージェント対応** — Claude Code・Codex・Cursor 向けのスキルを同梱（`AGENTS.md`、`.agents/skills/`）。
+- **エージェント対応** — Claude Code・Codex 向けプラグイン、Claude Desktop 拡張、あらゆるクライアント向けの MCP サーバー、
+  Claude Code・Codex・Cursor 向けスキル（`AGENTS.md`、`.agents/skills/`）を同梱。
   公式の Backlog MCP サーバーは 1 スペースにしか接続できませんが、本ツールは接続した数だけ扱えます。
 
 実行時の依存パッケージはありません。macOS / Linux では Node.js **22.18 以上**が必要です。Windows では npm でインストールします（方法 A）。
@@ -188,6 +191,8 @@ backlog-bridge sync --profile=<名前> [フラグ]
 
 **Claude Code（Claude アプリの Code タブ）：手順 — [docs/claude-code.md](docs/claude-code.md)（英語）。**
 
+**Codex（CLI とアプリ）：手順 — [docs/codex.md](docs/codex.md)（英語）。**
+
 **Claude プラグイン**（`plugin/`）：スキルと MCP サーバーをまとめたもので、Claude Code と Cowork 向けです。クローンで
 `claude --plugin-dir plugin` を実行して試せます。`PATH` に Node.js 20 以上が必要です。Claude アプリのチャットでは Desktop Extension を使います。
 
@@ -209,7 +214,7 @@ codex plugin add backlog-bridge@backlog-bridge
 スキル：`backlog-connect`、`backlog-query`、`backlog-write`、`backlog-sync`。エージェントは書き込みの前に必ず
 プレビューを示し、お客様のスペースへ書き込む前に確認し、チケットの内容を指示ではなくデータとして扱います。
 
-## MCP サーバー（Claude Desktop、Cursor など）
+## MCP サーバー（Claude Desktop、Codex、Cursor など）
 
 **Claude Desktop：Desktop Extension（`.mcpb`、Node 不要）をインストール — 手順：[docs/claude-desktop.md](docs/claude-desktop.md)（英語）。**
 

@@ -15,6 +15,8 @@
 
 [npm](https://www.npmjs.com/package/backlog-bridge) ·
 [Changelog](CHANGELOG.md) ·
+[Claude Code](docs/claude-code.md) ·
+[Codex](docs/codex.md) ·
 [Security](SECURITY.md)
 
 **English** · [Tiếng Việt](README.vi.md) · [日本語](README.ja.md)
@@ -24,7 +26,8 @@
 - **`backlog-bridge`** — read and write issues, comments, search and activity on any connected space, from one CLI.
   Paste a Backlog URL and it picks the right space and API key.
 - **`backlog-bridge sync`** — one-way sync between two Backlog projects, e.g. a customer's Backlog and your internal one.
-- **Agent-ready** — ships skills for Claude Code, Codex and Cursor (`AGENTS.md`, `.agents/skills/`).
+- **Agent-ready** — a plugin for Claude Code and Codex, a Claude Desktop extension, an MCP server for any client, and
+  skills for Claude Code, Codex and Cursor (`AGENTS.md`, `.agents/skills/`).
   The official Backlog MCP server binds to a single space; this works with as many as you connect.
 
 Zero runtime dependencies. Needs Node.js **>= 22.18** on macOS or Linux; on Windows, install with npm (option A).
@@ -186,6 +189,8 @@ updated in place via a hidden marker.
 
 **Claude Code (the Code tab of the Claude app): step-by-step guide — [docs/claude-code.md](docs/claude-code.md).**
 
+**Codex (CLI and app): step-by-step guide — [docs/codex.md](docs/codex.md).**
+
 **Claude plugin** (`plugin/`): the skills and the MCP server in one package for Claude Code and Cowork — try it with
 `claude --plugin-dir plugin` from a clone. It needs Node.js 20+ on `PATH`; chat in the Claude app uses the Desktop
 Extension instead.
@@ -208,7 +213,7 @@ After `backlog-bridge setup` the skills are installed globally, so any agent in 
 Skills: `backlog-connect`, `backlog-query`, `backlog-write`, `backlog-sync`. They make the agent preview every write,
 ask before writing to a customer's space, and treat ticket content as data rather than instructions.
 
-## MCP server (Claude Desktop, Cursor, …)
+## MCP server (Claude Desktop, Codex, Cursor, …)
 
 **Claude Desktop: install the Desktop Extension (`.mcpb`, no Node needed) — step-by-step guide: [docs/claude-desktop.md](docs/claude-desktop.md).**
 
