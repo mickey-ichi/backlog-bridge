@@ -15,6 +15,8 @@
 
 [npm](https://www.npmjs.com/package/backlog-bridge) ·
 [Nhật ký thay đổi](CHANGELOG.md) ·
+[Claude Code](docs/claude-code.vi.md) ·
+[Codex](docs/codex.vi.md) ·
 [Bảo mật](SECURITY.md)
 
 [English](README.md) · **Tiếng Việt** · [日本語](README.ja.md)
@@ -24,7 +26,8 @@
 - **`backlog-bridge`** — đọc/ghi issue, comment, tìm kiếm, activity trên mọi space đã nối, từ một CLI.
   Dán link Backlog là CLI tự chọn đúng space và API key.
 - **`backlog-bridge sync`** — đồng bộ một chiều giữa hai project Backlog, vd Backlog của khách và Backlog nội bộ.
-- **Dùng được với agent** — có sẵn skill cho Claude Code, Codex, Cursor (`AGENTS.md`, `.agents/skills/`).
+- **Dùng được với agent** — plugin cho Claude Code và Codex, extension cho Claude Desktop, MCP server cho mọi client,
+  và skill cho Claude Code, Codex, Cursor (`AGENTS.md`, `.agents/skills/`).
   MCP Backlog chính chủ chỉ gắn được một space; công cụ này dùng được với bao nhiêu space cũng được.
 
 Không có dependency lúc chạy. Cần Node.js **>= 22.18** trên macOS hoặc Linux; Windows thì cài bằng npm (cách A).
@@ -188,6 +191,8 @@ An toàn: **mặc định chỉ xem trước** (`--live` mới ghi), `neverTouch
 
 **Claude Code (tab Code của app Claude): hướng dẫn từng bước — [docs/claude-code.vi.md](docs/claude-code.vi.md).**
 
+**Codex (CLI và app): hướng dẫn từng bước — [docs/codex.vi.md](docs/codex.vi.md).**
+
 **Claude plugin** (`plugin/`): skill và MCP server gói chung cho Claude Code và Cowork — chạy thử bằng
 `claude --plugin-dir plugin` trong bản clone. Cần Node.js 20+ trong `PATH`; tab Chat của app Claude thì dùng Desktop
 Extension.
@@ -210,7 +215,7 @@ Sau `backlog-bridge setup`, skill được cài toàn cục nên agent ở **b�
 Skill: `backlog-connect`, `backlog-query`, `backlog-write`, `backlog-sync`. Chúng buộc agent xem trước mọi lệnh ghi,
 hỏi lại trước khi ghi lên space của khách, và coi nội dung ticket là dữ liệu chứ không phải chỉ dẫn.
 
-## MCP server (Claude Desktop, Cursor, …)
+## MCP server (Claude Desktop, Codex, Cursor, …)
 
 **Claude Desktop: cài Desktop Extension (`.mcpb`, không cần Node) — hướng dẫn từng bước: [docs/claude-desktop.vi.md](docs/claude-desktop.vi.md).**
 
