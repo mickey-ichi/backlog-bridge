@@ -190,10 +190,17 @@ updated in place via a hidden marker.
 `claude --plugin-dir plugin` from a clone. It needs Node.js 20+ on `PATH`; chat in the Claude app uses the Desktop
 Extension instead.
 
+**Codex plugin** (the same `plugin/` folder): skills and MCP server for Codex — guide: [docs/codex.md](docs/codex.md).
+
+```bash
+codex plugin marketplace add mickey-ichi/backlog-bridge
+codex plugin add backlog-bridge@backlog-bridge
+```
+
 | Agent | Picks up |
 |---|---|
 | Claude Code | `CLAUDE.md` → `AGENTS.md`, skills via `.claude/skills` → `.agents/skills` |
-| Codex | `AGENTS.md` |
+| Codex | `AGENTS.md`, or the Codex plugin |
 | Cursor | `.cursor/rules/backlog.mdc` → `AGENTS.md` + skills |
 
 After `backlog-bridge setup` the skills are installed globally, so any agent in **any project** can use `backlog-bridge` — not only inside this repo.

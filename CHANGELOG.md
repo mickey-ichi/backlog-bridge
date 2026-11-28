@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Codex plugin: `plugin/` now carries `.codex-plugin/plugin.json` and `.codex-mcp.json`, and the repo has a Codex
+  marketplace (`.agents/plugins/marketplace.json`). Install with `codex plugin marketplace add mickey-ichi/backlog-bridge`
+  and `codex plugin add backlog-bridge@backlog-bridge`. Guide: `docs/codex.md` (+ vi).
+- The npm package ships `.agents/skills` only (not the marketplace file).
+
 ## 0.1.9
 
 - Edit and delete comments: `backlog-bridge comment-edit <ref> <commentId>` / `comment-delete`, and the MCP tools

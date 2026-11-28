@@ -192,10 +192,17 @@ An toàn: **mặc định chỉ xem trước** (`--live` mới ghi), `neverTouch
 `claude --plugin-dir plugin` trong bản clone. Cần Node.js 20+ trong `PATH`; tab Chat của app Claude thì dùng Desktop
 Extension.
 
+**Codex plugin** (cùng thư mục `plugin/`): skill và MCP server cho Codex — hướng dẫn: [docs/codex.vi.md](docs/codex.vi.md).
+
+```bash
+codex plugin marketplace add mickey-ichi/backlog-bridge
+codex plugin add backlog-bridge@backlog-bridge
+```
+
 | Agent | Đọc |
 |---|---|
 | Claude Code | `CLAUDE.md` → `AGENTS.md`, skill qua `.claude/skills` → `.agents/skills` |
-| Codex | `AGENTS.md` |
+| Codex | `AGENTS.md`, hoặc Codex plugin |
 | Cursor | `.cursor/rules/backlog.mdc` → `AGENTS.md` + skill |
 
 Sau `backlog-bridge setup`, skill được cài toàn cục nên agent ở **bất kỳ project nào** cũng dùng được `backlog-bridge` — không chỉ trong repo này.

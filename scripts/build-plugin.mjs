@@ -42,6 +42,48 @@ write(".mcp.json", json({
   },
 }));
 
+// Codex reads .codex-plugin/plugin.json before .claude-plugin/. It doesn't expand ${CLAUDE_PLUGIN_ROOT}, and a relative
+// cwd is resolved against the plugin root, so cwd "." + a relative path finds the bundled server (checked with
+// codex-cli 0.171: without cwd the server doesn't start). Codex passes only a few variables (HOME, PATH...) to MCP
+// servers; env_vars lets the settings people keep in their shell through. API keys stay in the .env file.
+write(".codex-plugin/plugin.json", json({
+  name: "backlog-bridge",
+  version: pkg.version,
+  description:
+    "Read and write many Backlog (Nulab) spaces at once — issues, comments, search, activity, sync previews. " +
+    "Writes are previewed and confirmed; customer replies follow your review mode.",
+  author: { name: "mickey-ichi", url: "https://github.com/mickey-ichi" },
+  homepage: "https://github.com/mickey-ichi/backlog-bridge",
+  repository: "https://github.com/mickey-ichi/backlog-bridge",
+  license: pkg.license,
+  keywords: ["backlog", "nulab", "project-management", "multi-space"],
+  skills: "./skills",
+  mcpServers: "./.codex-mcp.json",
+}));
+write(".codex-mcp.json", json({
+  mcpServers: {
+    "backlog-bridge": {
+      type: "stdio",
+      command: "node",
+      args: ["server/dist/cli.js", "mcp"],
+      cwd: ".",
+      tool_timeout_sec: 120,
+      env_vars: ["BACKLOG_BRIDGE_HOME", "BACKLOG_BRIDGE_CONFIG", "BACKLOG_BRIDGE_REVIEW", "BACKLOG_BRIDGE_LANG", "BACKLOG_BRIDGE_CUSTOMER_LANG"],
+    },
+  },
+}));
+// Marketplace for `codex plugin marketplace add mickey-ichi/backlog-bridge`.
+fs.mkdirSync(path.join(ROOT, ".agents", "plugins"), { recursive: true });
+fs.writeFileSync(path.join(ROOT, ".agents", "plugins", "marketplace.json"), json({
+  name: "backlog-bridge",
+  plugins: [{
+    name: "backlog-bridge",
+    source: { source: "local", path: "./plugin" },
+    policy: { installation: "AVAILABLE", authentication: "ON_INSTALL" },
+    category: "Productivity",
+  }],
+}));
+
 // Server: the committed dist/ build. dist/ reads its version from package.json and the .env template from
 // env.example (same layout as the .mcpb bundle).
 fs.cpSync(path.join(ROOT, "dist"), path.join(OUT, "server", "dist"), { recursive: true });
@@ -54,7 +96,7 @@ fs.copyFileSync(path.join(ROOT, "assets", "icon.png"), path.join(OUT, ".claude-p
 
 // Skills: copies (symlinks aren't allowed), with a note mapping CLI commands to this plugin's MCP tools.
 const NOTE = `
-> **Claude plugin:** when the \`backlog-bridge\` command isn't installed, use this plugin's MCP tools instead —
+> **Plugin (Claude, Codex):** when the \`backlog-bridge\` command isn't installed, use this plugin's MCP tools instead —
 > \`list_spaces\`, \`home_info\`, \`create_data_folder\`, \`get_issue\`, \`get_comments\`, \`search_issues\`,
 > \`list_activities\`, \`list_projects\`, \`api_get\`, \`list_attachments\`, \`download_attachment\`, \`add_comment\`, \`update_comment\`, \`delete_comment\`, \`create_issue\`, \`update_issue\`, \`delete_issue\`, \`delete_attachment\`, \`list_sync_profiles\`,
 > \`sync_preview\`. The same rules apply: writes return a preview first and are sent (\`send: true\`) only after the

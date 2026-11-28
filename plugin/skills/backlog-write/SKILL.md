@@ -3,7 +3,7 @@ name: backlog-write
 description: Create, comment on (with images/files attached), edit or delete a comment, update (status, assignee, priority, due date, summary), attach or delete files on, or delete an issue on any connected Backlog space (internal or customer) via backlog-bridge, always previewing before writing. Use when the user says "create a task", "comment on the customer ticket", "move this task to Resolved", "assign it to X", "change the due date", "delete this issue", "fix my comment", "delete that comment", "attach this screenshot", "post the translation to Backlog".
 ---
 
-> **Claude plugin:** when the `backlog-bridge` command isn't installed, use this plugin's MCP tools instead —
+> **Plugin (Claude, Codex):** when the `backlog-bridge` command isn't installed, use this plugin's MCP tools instead —
 > `list_spaces`, `home_info`, `create_data_folder`, `get_issue`, `get_comments`, `search_issues`,
 > `list_activities`, `list_projects`, `api_get`, `list_attachments`, `download_attachment`, `add_comment`, `update_comment`, `delete_comment`, `create_issue`, `update_issue`, `delete_issue`, `delete_attachment`, `list_sync_profiles`,
 > `sync_preview`. The same rules apply: writes return a preview first and are sent (`send: true`) only after the
