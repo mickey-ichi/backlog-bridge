@@ -1,0 +1,20 @@
+{
+  "name": "backlog-bridge",
+  "version": "0.1.9",
+  "description": "Read and write many Backlog (Nulab) spaces at once — issues, comments, search, activity, sync previews. Writes are previewed and confirmed; customer replies follow your review mode.",
+  "author": {
+    "name": "mickey-ichi",
+    "url": "https://github.com/mickey-ichi"
+  },
+  "homepage": "https://github.com/mickey-ichi/backlog-bridge",
+  "repository": "https://github.com/mickey-ichi/backlog-bridge",
+  "license": "MIT",
+  "keywords": [
+    "backlog",
+    "nulab",
+    "project-management",
+    "multi-space"
+  ],
+  "skills": "./skills",
+  "mcpServers": "./.codex-mcp.json"
+}

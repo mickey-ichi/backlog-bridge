@@ -3,7 +3,7 @@ name: backlog-sync
 description: Run or add a one-way sync profile between two Backlog spaces with backlog-bridge sync — mirror mode (create internal mirror issues from planned customer tasks) and progress mode (push internal progress onto the customer's existing issues). Use when the user says "sync the customer tasks", "mirror ACME into DEV", "push progress to the customer", "add a sync for a new customer", "dry-run the sync".
 ---
 
-> **Claude plugin:** when the `backlog-bridge` command isn't installed, use this plugin's MCP tools instead —
+> **Plugin (Claude, Codex):** when the `backlog-bridge` command isn't installed, use this plugin's MCP tools instead —
 > `list_spaces`, `home_info`, `create_data_folder`, `get_issue`, `get_comments`, `search_issues`,
 > `list_activities`, `list_projects`, `api_get`, `list_attachments`, `download_attachment`, `add_comment`, `update_comment`, `delete_comment`, `create_issue`, `update_issue`, `delete_issue`, `delete_attachment`, `list_sync_profiles`,
 > `sync_preview`. The same rules apply: writes return a preview first and are sent (`send: true`) only after the

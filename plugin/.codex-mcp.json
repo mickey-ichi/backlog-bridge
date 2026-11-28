@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "backlog-bridge": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "server/dist/cli.js",
+        "mcp"
+      ],
+      "cwd": ".",
+      "tool_timeout_sec": 120,
+      "env_vars": [
+        "BACKLOG_BRIDGE_HOME",
+        "BACKLOG_BRIDGE_CONFIG",
+        "BACKLOG_BRIDGE_REVIEW",
+        "BACKLOG_BRIDGE_LANG",
+        "BACKLOG_BRIDGE_CUSTOMER_LANG"
+      ]
+    }
+  }
+}

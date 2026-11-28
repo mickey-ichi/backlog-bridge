@@ -31,7 +31,7 @@
     "backlog-bridge": "bin/backlog-bridge.js"
   },
   "files": [
-    ".agents",
+    ".agents/skills",
     ".env.example",
     "AGENTS.md",
     "CHANGELOG.md",
