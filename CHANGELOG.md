@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.10
 
 - Codex plugin: `plugin/` now carries `.codex-plugin/plugin.json` and `.codex-mcp.json`, and the repo has a Codex
   marketplace (`.agents/plugins/marketplace.json`). Install with `codex plugin marketplace add mickey-ichi/backlog-bridge`
