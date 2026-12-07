@@ -63,3 +63,11 @@ codex mcp add backlog-bridge -- backlog-bridge mcp
 | `list_spaces` báo chưa có space | Điền `~/.config/backlog-bridge/.env` (hoặc thư mục trong `BACKLOG_BRIDGE_HOME`) |
 | Biến trong shell bị bỏ qua | Chỉ các biến ở trên được chuyển; phần còn lại để trong `.env` |
 | Tool bị timeout | Plugin đặt `tool_timeout_sec = 120`; tìm kiếm quá lớn vẫn có thể lâu hơn, hãy thu hẹp |
+
+## Upload ZIP vào ChatGPT
+
+Tải **`backlog-bridge-<version>-plugin.zip`** trong Assets của [GitHub Releases](https://github.com/mickey-ichi/backlog-bridge/releases), rồi chọn file đó ở New Plugin. Không dùng Source code (zip/tar.gz): archive source chứa symlink `.claude/skills` mà trình upload từ chối.
+
+ZIP có manifest Agent Plugins 1.0 ở gốc, 4 skill và MCP server đóng kèm. MCP chạy local qua stdio: cần host desktop hỗ trợ local MCP và Node.js 20+. Upload không tạo server hosted cho ChatGPT web/mobile. Sau khi cài, kiểm tra đủ 4 skill và kết nối MCP; gọi `list_spaces` để xác nhận runtime.
+
+Tự đóng gói từ source: `npm ci && npm run pack:plugin` (cần Python 3.9+); file nằm trong `build/`.

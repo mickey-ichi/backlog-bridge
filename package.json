@@ -1,6 +1,6 @@
 {
   "name": "backlog-bridge",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "description": "Multi-space Backlog (Nulab) CLI for humans and AI agents, plus one-way sync between Backlog projects.",
   "mcpName": "io.github.mickey-ichi/backlog-bridge",
   "license": "MIT",
@@ -53,7 +53,8 @@
     "test": "node --test \"test/*.test.ts\"",
     "audit:skills": "node scripts/audit-skills.mjs",
     "cli": "node src/cli.ts",
-    "pack:mcpb": "npm run build && node scripts/pack-mcpb.mjs"
+    "pack:mcpb": "npm run build && node scripts/pack-mcpb.mjs",
+    "pack:plugin": "npm run build && python3 scripts/pack-plugin.py"
   },
   "devDependencies": {
     "@types/node": "^22.18.0",

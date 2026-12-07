@@ -1,6 +1,6 @@
 {
   "name": "backlog-bridge",
-  "version": "0.1.10",
+  "version": "0.1.11",
   "description": "Read and write many Backlog (Nulab) spaces at once — issues, comments, search, activity, sync previews. Writes are previewed and confirmed; customer replies follow your review mode.",
   "author": {
     "name": "mickey-ichi",

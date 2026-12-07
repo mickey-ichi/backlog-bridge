@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "backlog-bridge",
+  "version": "0.1.11",
+  "description": "Read and write many Backlog spaces, with previewed writes and customer reply review.",
+  "author": {
+    "name": "mickey-ichi",
+    "url": "https://github.com/mickey-ichi"
+  },
+  "homepage": "https://github.com/mickey-ichi/backlog-bridge#readme",
+  "repository": "https://github.com/mickey-ichi/backlog-bridge",
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Backlog Bridge",
+        "shortDescription": "Connect many Backlog spaces",
+        "developerName": "mickey-ichi",
+        "capabilities": []
+      }
+    }
+  }
+}
