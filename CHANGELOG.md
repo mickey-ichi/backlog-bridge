@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.11
+
+- Release assets now include `backlog-bridge-<version>-plugin.zip` for plugin uploads. It contains only `plugin/` contents at the ZIP root, with regular files and no source-tree symlinks.
+- Agent Plugins 1.0 root `plugin.json` and `mcp.json` alongside the existing Codex and Claude compatibility files.
+- `npm run pack:plugin` builds the ZIP; CI checks its metadata, four skills, bundled MCP entrypoint and file types.
+- The MCP server remains local (stdio); it requires a desktop host that supports local MCP and Node.js. Uploading the archive does not provide a hosted server for web/mobile.
+
 ## 0.1.10
 
 - Codex plugin: `plugin/` now carries `.codex-plugin/plugin.json` and `.codex-mcp.json`, and the repo has a Codex

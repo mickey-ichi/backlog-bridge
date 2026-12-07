@@ -35,6 +35,39 @@ write(".claude-plugin/plugin.json", json({
   documentationUrl: "https://github.com/mickey-ichi/backlog-bridge/blob/main/docs/claude-code.md",
 }));
 
+// Agent Plugins 1.0: portable upload format, alongside the existing host overlays.
+write("plugin.json", json({
+  $schema: "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  name: pkg.name,
+  version: pkg.version,
+  description: "Read and write many Backlog spaces, with previewed writes and customer reply review.",
+  author: { name: "mickey-ichi", url: "https://github.com/mickey-ichi" },
+  homepage: pkg.homepage,
+  repository: "https://github.com/mickey-ichi/backlog-bridge",
+  license: pkg.license,
+  extensions: {
+    "com.openai": {
+      interface: {
+        displayName: "Backlog Bridge",
+        shortDescription: "Connect many Backlog spaces",
+        developerName: "mickey-ichi",
+        capabilities: [],
+      },
+    },
+  },
+}));
+write("mcp.json", json({
+  $schema: "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  mcpServers: {
+    "backlog-bridge": {
+      type: "stdio",
+      command: "node",
+      args: ["${PLUGIN_ROOT}/server/dist/cli.js", "mcp"],
+      cwd: "${PLUGIN_ROOT}",
+    },
+  },
+}));
+
 // Local stdio server: started as a plain file under ${CLAUDE_PLUGIN_ROOT} — no shell, no npx, no npm script.
 write(".mcp.json", json({
   mcpServers: {
@@ -109,9 +142,9 @@ for (const name of fs.readdirSync(skillsDir).sort()) {
   write(`skills/${name}/SKILL.md`, src.slice(0, end) + NOTE + src.slice(end));
 }
 
-write("README.md", `# Backlog Bridge — Claude plugin
+write("README.md", `# Backlog Bridge — agent plugin
 
-Connects Claude to **many Backlog (Nulab) spaces at once** — your internal space and your customers' — so you can
+Connects your agent to **many Backlog (Nulab) spaces at once** — your internal space and your customers' — so you can
 paste any Backlog link and read, search or update it from the same conversation. backlog-bridge picks the right space
 and API key from the link. Every write is a preview until you approve it, and replies to a customer follow your review
 mode (\`bilingual\` or \`translate\`).
@@ -129,6 +162,13 @@ Source, CLI and full documentation: https://github.com/mickey-ichi/backlog-bridg
 
 The MCP server runs on your computer, so it works in **Claude Code** and in **Cowork sessions on your computer**.
 Chat in the Claude app ignores local servers — use the Desktop Extension (\`.mcpb\`) from the GitHub Releases there.
+
+## ChatGPT / Codex upload
+
+Use the release asset named \`backlog-bridge-<version>-plugin.zip\`, not the GitHub source archive.
+It includes Agent Plugins 1.0 manifests at the archive root, four skills and the local MCP server.
+The server needs a desktop host that supports local stdio MCP and Node.js 20+; uploading does not host a
+remote server for web/mobile. After installing, check the four skills and call \`list_spaces\`.
 
 ## Setup
 

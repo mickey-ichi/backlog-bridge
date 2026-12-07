@@ -49,6 +49,8 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      - name: Build uploadable plugin ZIP
+        run: python3 scripts/pack-plugin.py
       - name: dist/ and plugin/ are up to date with src/
         run: |
           if ! git diff --exit-code -- dist plugin || [ -n "$(git status --porcelain -- plugin)" ]; then
@@ -61,7 +63,9 @@ jobs:
         id: attest
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
-          subject-path: build/backlog-bridge-*.mcpb
+          subject-path: |
+            build/backlog-bridge-*.mcpb
+            build/backlog-bridge-*-plugin.zip
       - name: Attach the extension and its signature bundle
         env:
           GH_TOKEN: ${{ github.token }}
@@ -69,7 +73,7 @@ jobs:
         run: |
           mcpb=$(ls build/backlog-bridge-*.mcpb)
           cp "$BUNDLE" "$mcpb.sigstore.json"
-          gh release upload "$TAG" "$mcpb" "$mcpb.sigstore.json" --clobber
+          gh release upload "$TAG" "$mcpb" "$mcpb.sigstore.json" build/backlog-bridge-*-plugin.zip --clobber
       - name: Publish to npm
         if: github.event_name == 'release'
         env:

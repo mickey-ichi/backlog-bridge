@@ -23,6 +23,8 @@ jobs:
       - run: npm run build
       - name: Claude Desktop extension packs and validates
         run: node scripts/pack-mcpb.mjs
+      - name: Build uploadable plugin ZIP
+        run: python3 scripts/pack-plugin.py
       - name: dist/ and plugin/ are up to date with src/
         run: |
           if ! git diff --exit-code -- dist plugin || [ -n "$(git status --porcelain -- plugin)" ]; then

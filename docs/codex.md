@@ -63,3 +63,11 @@ codex mcp add backlog-bridge -- backlog-bridge mcp
 | `list_spaces` says there are no spaces | Fill in `~/.config/backlog-bridge/.env` (or the folder in `BACKLOG_BRIDGE_HOME`) |
 | A setting from your shell is ignored | Only the variables listed above are passed; put the rest in `.env` |
 | Tool call times out | The plugin sets `tool_timeout_sec = 120`; very large searches can still take longer, narrow them |
+
+## Upload ZIP in ChatGPT
+
+Download **`backlog-bridge-<version>-plugin.zip`** from [GitHub Releases](https://github.com/mickey-ichi/backlog-bridge/releases) Assets and select it in New Plugin. Do not upload the Source code archives: those include a `.claude/skills` symlink rejected by the uploader.
+
+The ZIP contains root Agent Plugins 1.0 manifests, four skills and the bundled MCP server. MCP uses local stdio and needs a desktop host supporting local MCP plus Node.js 20+. Uploading does not host a server for ChatGPT web/mobile. After installation, check all four skills and the MCP connection, then call `list_spaces` to verify the runtime.
+
+Build from source with `npm ci && npm run pack:plugin` (Python 3.9+ required); the ZIP is written to `build/`.
