@@ -163,6 +163,38 @@ Claude Code session **in** that repo also loads the team's own `AGENTS.md` / `CL
 | `No spaces yet` | Each space needs both lines with the same prefix in `~/.config/backlog-bridge/.env`; save the file |
 | `401` / `403 Inactive Licence` | Create a new key on that space / the space itself is inactive |
 
+## Install as a plugin instead
+
+The plugin packs the same skills with an MCP server, so `npm install -g` isn't needed (Node.js 20+ on `PATH` is).
+Choose **one** way to install it:
+
+- **On your Claude account:** at [claude.ai/customize/plugins](https://claude.ai/customize/plugins) add the marketplace
+  `mickey-ichi/backlog-bridge`, then turn on **backlog-bridge**. It follows your account to other computers and to
+  cloud sessions.
+- **On this computer only:**
+
+  ```bash
+  claude plugin marketplace add mickey-ichi/backlog-bridge
+  claude plugin install backlog-bridge@backlog-bridge
+  ```
+
+  Update with `claude plugin marketplace update backlog-bridge`, then `claude plugin update backlog-bridge@backlog-bridge`.
+
+If you ran `backlog-bridge setup` before, run `backlog-bridge setup --uninstall` so the skills don't appear twice.
+API keys don't travel with the plugin: each computer needs its own `~/.config/backlog-bridge/.env` (step 2). Without the
+command, ask Claude to *"set up backlog-bridge"* and it creates the file for you to fill in.
+
+### Cloud sessions (claude.ai/code, phone)
+
+A cloud session has no `.env` file, so set these in the **environment's** settings:
+
+- **Environment variables:** the same `<PREFIX>_SPACE` / `<PREFIX>_API_KEY` pairs, `BACKLOG_BRIDGE_REVIEW` if you use it,
+  and `NODE_USE_ENV_PROXY=1` (cloud sessions reach the internet through a proxy, which Node ignores without it).
+- **Network access:** allow the host of every space, e.g. `acme.backlog.jp`.
+
+Anyone who can edit the environment can read its variables, so use a personal environment and never commit the keys.
+Start a new session after changing the settings. `config.json` (sync profiles) isn't there unless you create it.
+
 ## MCP instead of skills?
 
 Not needed for Claude Code — the skills are the recommended way. If you still want the tools over MCP:
