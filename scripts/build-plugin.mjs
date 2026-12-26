@@ -117,6 +117,23 @@ fs.writeFileSync(path.join(ROOT, ".agents", "plugins", "marketplace.json"), json
   }],
 }));
 
+// Marketplace for `claude plugin marketplace add mickey-ichi/backlog-bridge` and claude.ai. No version here: Claude Code
+// reads it from plugin/.claude-plugin/plugin.json, and users only get an update when that version changes.
+fs.mkdirSync(path.join(ROOT, ".claude-plugin"), { recursive: true });
+fs.writeFileSync(path.join(ROOT, ".claude-plugin", "marketplace.json"), json({
+  name: "backlog-bridge",
+  description: "Backlog Bridge: MCP server and skills for many Backlog (Nulab) spaces at once.",
+  owner: { name: "mickey-ichi", url: "https://github.com/mickey-ichi" },
+  plugins: [{
+    name: "backlog-bridge",
+    source: "./plugin",
+    description:
+      "Read and write many Backlog (Nulab) spaces at once — issues, comments, search, activity, sync previews. " +
+      "Writes are previewed and confirmed; customer replies follow your review mode.",
+    category: "productivity",
+  }],
+}));
+
 // Server: the committed dist/ build. dist/ reads its version from package.json and the .env template from
 // env.example (same layout as the .mcpb bundle).
 fs.cpSync(path.join(ROOT, "dist"), path.join(OUT, "server", "dist"), { recursive: true });

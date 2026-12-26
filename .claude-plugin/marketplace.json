@@ -1,0 +1,16 @@
+{
+  "name": "backlog-bridge",
+  "description": "Backlog Bridge: MCP server and skills for many Backlog (Nulab) spaces at once.",
+  "owner": {
+    "name": "mickey-ichi",
+    "url": "https://github.com/mickey-ichi"
+  },
+  "plugins": [
+    {
+      "name": "backlog-bridge",
+      "source": "./plugin",
+      "description": "Read and write many Backlog (Nulab) spaces at once — issues, comments, search, activity, sync previews. Writes are previewed and confirmed; customer replies follow your review mode.",
+      "category": "productivity"
+    }
+  ]
+}
