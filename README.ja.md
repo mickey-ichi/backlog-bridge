@@ -193,8 +193,14 @@ backlog-bridge sync --profile=<名前> [フラグ]
 
 **Codex（CLI とアプリ）：手順 — [docs/codex.md](docs/codex.md)（英語）。**
 
-**Claude プラグイン**（`plugin/`）：スキルと MCP サーバーをまとめたもので、Claude Code と Cowork 向けです。クローンで
-`claude --plugin-dir plugin` を実行して試せます。`PATH` に Node.js 20 以上が必要です。Claude アプリのチャットでは Desktop Extension を使います。
+**Claude プラグイン**（`plugin/`）：スキルと MCP サーバーをまとめたもので、Claude Code と Cowork 向けです。
+`PATH` に Node.js 20 以上が必要です。Claude アプリのチャットでは Desktop Extension を使います。サインインしたすべての PC と
+クラウドセッションで使うには claude.ai で追加します：[docs/claude-code.md](docs/claude-code.md#install-as-a-plugin-instead)（英語）。
+
+```bash
+claude plugin marketplace add mickey-ichi/backlog-bridge
+claude plugin install backlog-bridge@backlog-bridge
+```
 
 **Codex プラグイン**（同じ `plugin/` フォルダ）：Codex 向けのスキルと MCP サーバー — 手順：[docs/codex.md](docs/codex.md)（英語）。
 

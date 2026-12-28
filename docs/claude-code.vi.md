@@ -163,6 +163,37 @@ session Claude Code **trong** repo đó thì Claude đọc luôn quy ước riê
 | `No spaces yet` | Mỗi space cần đủ hai dòng cùng prefix trong `~/.config/backlog-bridge/.env`; nhớ lưu file |
 | `401` / `403 Inactive Licence` | Tạo key mới trên space đó / chính space đó ngừng hoạt động |
 
+## Cài dạng plugin
+
+Plugin gói sẵn các skill trên cùng MCP server, nên không cần `npm install -g` (vẫn cần Node.js 20+ trong `PATH`).
+Chỉ chọn **một** cách cài:
+
+- **Trên tài khoản Claude:** vào [claude.ai/customize/plugins](https://claude.ai/customize/plugins), thêm marketplace
+  `mickey-ichi/backlog-bridge` rồi bật **backlog-bridge**. Plugin đi theo tài khoản sang máy khác và session cloud.
+- **Chỉ trên máy này:**
+
+  ```bash
+  claude plugin marketplace add mickey-ichi/backlog-bridge
+  claude plugin install backlog-bridge@backlog-bridge
+  ```
+
+  Cập nhật: `claude plugin marketplace update backlog-bridge`, rồi `claude plugin update backlog-bridge@backlog-bridge`.
+
+Nếu trước đó đã chạy `backlog-bridge setup` thì chạy `backlog-bridge setup --uninstall` để skill không bị trùng.
+API key không đi theo plugin: mỗi máy cần file `~/.config/backlog-bridge/.env` riêng (bước 2). Chưa cài lệnh thì bảo
+Claude *"set up backlog-bridge"*, Claude sẽ tạo file để bạn tự điền.
+
+### Session cloud (claude.ai/code, điện thoại)
+
+Session cloud không có file `.env`, nên đặt trong phần cài đặt của **environment**:
+
+- **Biến môi trường:** các cặp `<PREFIX>_SPACE` / `<PREFIX>_API_KEY` như trên, `BACKLOG_BRIDGE_REVIEW` nếu dùng, và
+  `NODE_USE_ENV_PROXY=1` (session cloud ra internet qua proxy, không có biến này thì Node bỏ qua proxy).
+- **Mạng:** cho phép host của từng space, ví dụ `acme.backlog.jp`.
+
+Ai sửa được environment thì đọc được các biến này, nên dùng environment cá nhân và không bao giờ commit key. Đổi cài đặt
+xong thì mở session mới. `config.json` (profile sync) không có sẵn trên cloud, trừ khi bạn tự tạo.
+
 ## Dùng MCP thay cho skill?
 
 Với Claude Code thì không cần — skill là cách khuyên dùng. Nếu vẫn muốn dùng tool qua MCP:

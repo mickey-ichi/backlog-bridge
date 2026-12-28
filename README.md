@@ -191,9 +191,14 @@ updated in place via a hidden marker.
 
 **Codex (CLI and app): step-by-step guide — [docs/codex.md](docs/codex.md).**
 
-**Claude plugin** (`plugin/`): the skills and the MCP server in one package for Claude Code and Cowork — try it with
-`claude --plugin-dir plugin` from a clone. It needs Node.js 20+ on `PATH`; chat in the Claude app uses the Desktop
-Extension instead.
+**Claude plugin** (`plugin/`): the skills and the MCP server in one package for Claude Code and Cowork. It needs Node.js 20+ on
+`PATH`; chat in the Claude app uses the Desktop Extension instead. To have it on every computer where you sign in, and in
+cloud sessions, add it on claude.ai instead: [docs/claude-code.md](docs/claude-code.md#install-as-a-plugin-instead).
+
+```bash
+claude plugin marketplace add mickey-ichi/backlog-bridge
+claude plugin install backlog-bridge@backlog-bridge
+```
 
 **Codex plugin** (the same `plugin/` folder): skills and MCP server for Codex — guide: [docs/codex.md](docs/codex.md).
 

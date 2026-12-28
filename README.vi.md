@@ -193,9 +193,14 @@ An toàn: **mặc định chỉ xem trước** (`--live` mới ghi), `neverTouch
 
 **Codex (CLI và app): hướng dẫn từng bước — [docs/codex.vi.md](docs/codex.vi.md).**
 
-**Claude plugin** (`plugin/`): skill và MCP server gói chung cho Claude Code và Cowork — chạy thử bằng
-`claude --plugin-dir plugin` trong bản clone. Cần Node.js 20+ trong `PATH`; tab Chat của app Claude thì dùng Desktop
-Extension.
+**Claude plugin** (`plugin/`): skill và MCP server gói chung cho Claude Code và Cowork. Cần Node.js 20+ trong
+`PATH`; tab Chat của app Claude thì dùng Desktop Extension. Muốn có sẵn trên mọi máy bạn đăng nhập và trong session cloud
+thì thêm trên claude.ai: [docs/claude-code.vi.md](docs/claude-code.vi.md#cài-dạng-plugin).
+
+```bash
+claude plugin marketplace add mickey-ichi/backlog-bridge
+claude plugin install backlog-bridge@backlog-bridge
+```
 
 **Codex plugin** (cùng thư mục `plugin/`): skill và MCP server cho Codex — hướng dẫn: [docs/codex.vi.md](docs/codex.vi.md).
 
