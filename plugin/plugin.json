@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "backlog-bridge",
-  "version": "0.1.11",
+  "version": "0.1.12",
   "description": "Read and write many Backlog spaces, with previewed writes and customer reply review.",
   "author": {
     "name": "mickey-ichi",
